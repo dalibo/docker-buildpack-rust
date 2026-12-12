@@ -24,7 +24,7 @@ jobs:
       fail-fast: false
       matrix:
         tag:
-          - rockylinux8
+          - rockylinux9
           - trixie
     env:
       # Push only from the default branch or on manual runs, never from pull requests.
