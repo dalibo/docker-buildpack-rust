@@ -17,7 +17,9 @@ ENV CARGO_HOME=/usr/local/cargo
 ENV RUSTUP_HOME=/usr/local/rustup
 ENV PATH=/usr/local/cargo/bin:$PATH
 
-RUN dnf install -y \
+RUN dnf install -y dnf-plugins-core \
+  && dnf config-manager --set-enabled crb \
+  && dnf install -y \
       cmake \
       git \
       clang \
