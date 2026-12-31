@@ -9,8 +9,15 @@ FROM ghcr.io/dalibo/buildpack:trixie
 COPY --from=rust-base /usr/local/cargo /usr/local/cargo
 COPY --from=rust-base /usr/local/rustup /usr/local/rustup
 
-# Copy nfpm binary
-COPY --from=goreleaser/nfpm:latest /usr/bin/nfpm /usr/bin/nfpm
+# Install nfpm from the release tarball: the goreleaser/nfpm image has no ppc64le variant
+ARG NFPM_VERSION=2.49.2
+RUN set -ex; \
+    arch="$(uname -m)"; \
+    if [ "$arch" = aarch64 ]; then arch=arm64; fi; \
+    curl -fsSL -o /tmp/nfpm.tar.gz "https://github.com/goreleaser/nfpm/releases/download/v${NFPM_VERSION}/nfpm_${NFPM_VERSION}_Linux_${arch}.tar.gz"; \
+    tar -xzf /tmp/nfpm.tar.gz -C /usr/bin nfpm; \
+    rm /tmp/nfpm.tar.gz; \
+    nfpm --version
 
 # Set environment variables for Rust
 ENV CARGO_HOME=/usr/local/cargo

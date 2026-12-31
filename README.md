@@ -8,6 +8,6 @@ Buildpack image for developing Rust PostgreSQL extensions:
 
 ## Tags
 
-- `trixie`
+- `trixie` (amd64)
 - `rockylinux8` (DEPRECATED)
-- `rockylinux9`
+- `rockylinux9` (amd64, ppc64le)
